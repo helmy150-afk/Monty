@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Helmy & Eman ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(to bottom, #ffc0cb, #add8e6);
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .header-section {
+            padding: 50px 20px;
+        }
+
+        .header-section h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #ff0066;
+        }
+
+        .header-section p {
+            font-size: 20px;
+            color: #ff0066;
+            margin-bottom: 15px;
+        }
+
+        .header-section img {
+            width: 250px;
+            max-width: 80%;
+            border-radius: 20px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+        }
+
+        #days-counter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .counter-box {
+            background: rgba(255,255,255,0.8);
+            border: 3px solid #ff0066;
+            border-radius: 15px;
+            padding: 10px 15px; 
+            font-weight: bold;
+            font-size: 18px;
+            min-width: 50px;
+        }
+
+        .section {
+            padding: 100px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section img {
+            width: 80%;
+            max-width: 300px;
+            margin: 20px;
+            border-radius: 15px;
+        }
+
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            top: -20px;
+            z-index: 999;
+            animation: fall linear;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: -10px; }
+
+        @keyframes fall {
+            0% {top: -20px; opacity:1;}
+            100% {top: 110%; opacity:0;}
+        }
+
+        /* زُرارين اختيار اللون مع الحروف */
+        .color-section {
+            padding: 50px 20px;
+        }
+        .color-btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .color-btn {
+            padding: 15px 30px; 
+            font-size: 24px; 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+        }
+        #pinkBtn { background-color: #ff69b4; }
+        #blueBtn { background-color: #87CEFA; }
+
+        /* زر المفاجئة */
+        #surpriseBtn {
+            display: none; /* يبان بعد الضغط على أي زر */
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            background-color: white;
+            color: #333;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .color-section h2 {
+            color: #ff0066;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- قلوب تتساقط -->
+    <script>
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (3 + Math.random()*3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 500);
+    </script>
+
+    <!-- أول جزء الصفحة -->
+    <div class="header-section">
+        <h1>Helmy & Eman ❤️</h1>
+        <p>قعدنا مع بعض كل دا ومكملين ❤️</p>
+        <img src="https://i.postimg.cc/LXbCxY80/IMG-20260104-WA0045.jpg" alt="صورنا">
+        <div id="days-counter">
+            <div class="counter-box"><span id="days">00</span><br>أيام</div>
+            <div class="counter-box"><span id="hours">00</span><br>ساعات</div>
+            <div class="counter-box"><span id="minutes">00</span><br>دقائق</div>
+            <div class="counter-box"><span id="seconds">00</span><br>ثواني</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>أول ما اتقابلنا ❤️</h2>
+        <p>أحلى يوم في حياتي</p>
+        <img src="https://i.postimg.cc/5yZnBh21/IMG_20260406_WA0027.jpg" alt="أول ما اتقابلنا">
+    </div>
+
+    <div class="section">
+        <h2>أحلى خروجة ❤️</h2>
+        <img src="https://i.postimg.cc/yYtJ7VDV/IMG_20260104_WA0057.jpg" alt="أحلى خروجة">
+    </div>
+
+    <div class="section">
+        <h2>بحبك ❤️</h2>
+        <p>يا أحلى ما لمست إيدي وشافت عيني</p>
+        <img src="https://i.postimg.cc/MZRPxGPs/IMG_20260104_WA0054.jpg" alt="بحبك">
+    </div>
+
+    <!-- قسم الألوان أسفل الصفحة -->
+    <div class="color-section">
+        <h2>اختاري لون</h2>
+        <div class="color-btn-container">
+            <button id="pinkBtn" class="color-btn">E</button>
+            <button id="blueBtn" class="color-btn">H</button>
+        </div>
+        <!-- زر المفاجأة -->
+        <button id="surpriseBtn">مفاجئة</button>
+    </div>
+
+    <!-- ظهور الصور عند النزول -->
+    <script>
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {threshold: 0.2});
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+
+    <!-- عداد الأيام والساعات والدقائق والثواني -->
+    <script>
+        function updateCounter() {
+            const startDate = new Date(2023, 10, 24, 0, 0, 0);
+            const now = new Date();
+            let diff = now - startDate; 
+
+            const days = Math.floor(diff / (1000*60*60*24));
+            diff -= days * (1000*60*60*24);
+
+            const hours = Math.floor(diff / (1000*60*60));
+            diff -= hours * (1000*60*60);
+
+            const minutes = Math.floor(diff / (1000*60));
+            diff -= minutes * (1000*60);
+
+            const seconds = Math.floor(diff / 1000);
+
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours.toString().padStart(2,'0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2,'0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2,'0');
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+    </script>
+
+    <!-- رسائل الأزرار -->
+    <script>
+        const pinkBtn = document.getElementById('pinkBtn');
+        const blueBtn = document.getElementById('blueBtn');
+        const surpriseBtn = document.getElementById('surpriseBtn');
+
+        function showSurprise() {
+            surpriseBtn.style.display = 'inline-block';
+        }
+
+        pinkBtn.addEventListener('click', () => {
+            alert('بتدوسي على حرفي المفضل ليه يابت دا بتاعييييي 🔪');
+            showSurprise();
+        });
+
+        blueBtn.addEventListener('click', () => {
+            alert('ايوه دوسي على دا عادي كدا كدا بتاعك 😂❤️❤️');
+            showSurprise();
+        });
+
+        surpriseBtn.addEventListener('click', () => {
+            window.location.href = 'page.html';
+        });
+    </script>
+
+</body>
+</html>

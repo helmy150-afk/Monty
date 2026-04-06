@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>صفحة المفاجأة</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #3b4d2b; /* أخضر زيتي غامق وهادئ */
+            overflow-x: hidden;
+            text-align: center;
+            min-height: 200vh; /* صفحة طويلة للنزول */
+        }
+
+        /* القلوب السوداء الشفافة */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: black;
+            transform: rotate(45deg);
+            z-index: 0;
+            opacity: 0.2;
+        }
+        .heart::before,
+        .heart::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: black;
+            border-radius: 50%;
+        }
+        .heart::before { top: -10px; left: 0; }
+        .heart::after { top: 0; left: -10px; }
+
+        .image-container {
+            width: 90%;
+            max-width: 600px;
+            margin: 100px auto 50px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-container img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .caption {
+            color: #FFD700; /* أصفر */
+            font-size: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* رسالة الحب الكبيرة */
+        #loveMessage {
+            display: none; /* تظهر بعد النزول */
+            font-size: 20px;
+            font-weight: bold;
+            color: #FFD700;
+            background: rgba(0,0,0,0.3);
+            padding: 20px 20px;
+            border-radius: 20px;
+            margin: 50px auto;
+            max-width: 90%;
+            line-height: 1.7;
+            text-align: center;
+            transition: opacity 2.5s ease;
+        }
+        #loveMessage.show {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="image-container">
+        <img src="https://i.postimg.cc/ZYg7zdxv/IMG_20260406_WA0042.jpg" alt="مفاجأة">
+        <div class="caption">إيدي في إيدك مش هانتخلى عن بعض أبداً 💛</div>
+    </div>
+
+    <div id="loveMessage">
+        مونتي أحلى حاجه في دنيتي كلها ❤️<br><br>
+        عايز أقولك قد أي بحبك بس الكلام مش هايكفي حبي ليكي<br><br>
+        إنتي عمري كله الفرحه اللي ربنا رزقني بيها<br><br>
+        ربنا يخليكي ليا يانور عيني ومايحرمنيش منك أبدا<br><br>
+        بحبك يا إيمان ❤️
+    </div>
+
+    <script>
+        // إضافة القلوب السوداء الشفافة
+        const count = 30;
+        const screenHeight = window.innerHeight;
+        for(let i=0; i<count; i++){
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.top = (Math.random() * (screenHeight*2 - 20)) + 'px';
+            heart.style.left = (Math.random() * (window.innerWidth - 20)) + 'px';
+            heart.style.width = (10 + Math.random()*20) + 'px';
+            heart.style.height = heart.style.width;
+            heart.style.opacity = (0.1 + Math.random()*0.3);
+            document.body.appendChild(heart);
+        }
+
+        // كشف النزول لأسفل الصفحة
+        const loveMessage = document.getElementById('loveMessage');
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            if(scrollPercent > 0.5){ // يظهر بعد نصف الصفحة
+                loveMessage.classList.add('show');
+            } else {
+                loveMessage.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+</html>

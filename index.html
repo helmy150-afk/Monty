@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password</title>
+    <style>
+        body {
+            background-color: pink;
+            font-family: Arial;
+            text-align: center;
+            padding-top: 200px;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>اكتب الباسورد</h1>
+
+    <input type="password" id="pass"><br>
+    <button onclick="checkPass()">Open</button>
+
+    <div id="result"></div>
+
+    <script>
+        function checkPass() {
+            var password = document.getElementById("pass").value;
+
+            if(password == "522002") {  // <-- هنا الباسورد اللي انت عايزه
+                document.getElementById("result").innerHTML = "انتي اشطر شطورة ❤️";
+                document.getElementById("result").style.color = "green";
+                setTimeout(function(){
+                    window.location.href = "page2.html"; // يفتح الصفحة التانية
+                }, 1500);
+            } else {
+                document.getElementById("result").innerHTML = "غلط يا مونتي حاولي تاني 😅";
+                document.getElementById("result").style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
